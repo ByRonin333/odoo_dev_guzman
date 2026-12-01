@@ -57,5 +57,5 @@ services:
       - network_dev_guzman
 
 networks:
-  network_dev_dam:
+  network_dev_guzman:
     driver: bridge
