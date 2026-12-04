@@ -1,0 +1,2 @@
+id,name,model_id,group_id/id,operation,domain
+access_task_user,task_guzman.task user,task_guzman.task,base.group_user,crud,

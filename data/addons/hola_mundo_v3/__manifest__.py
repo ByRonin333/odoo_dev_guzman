@@ -29,5 +29,6 @@
     ],
 
     'application': True,
+    'sequence': '1',
 }
 
