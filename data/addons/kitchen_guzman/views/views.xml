@@ -1,6 +1,7 @@
 <odoo>
   <data>
     <!-- explicit list view definition -->
+    <!-- Vista de lista y formulario de platos -->
     <record model="ir.ui.view" id="dish_view_list">
       <field name="name">kitchen_guzman list</field>
       <field name="model">kitchen_guzman.dish</field>
@@ -12,9 +13,29 @@
       </field>
     </record>
 
+    <record model="ir.ui.view" id="dish_view_form">
+      <field name="name">kitchen_guzman form</field>
+      <field name="model">kitchen_guzman.dish</field>
+      <field name="arch" type="xml">
+        <form>
+          <sheet>
+            <group>
+              <field name="name"/>
+              <field name="description"/>
+            </group>
+            <group>
+              <field name="price"/>
+              <field name="preparation_time"/>
+              <field name="available"/>
+            </group>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
     <!-- actions opening views on models -->
-    <record model="ir.actions.act_window" id="dish_action">
-      <field name="name">kitchen_guzman window</field>
+    <record model="ir.actions.act_window" id="kitchen_guzman.dish_action">
+      <field name="name">Platos</field>
       <field name="res_model">kitchen_guzman.dish</field>
       <field name="view_mode">list,form</field>
     </record>
@@ -26,7 +47,7 @@
     <menuitem name="Carta" id="Carta" parent="menu_root"/>
 
     <!-- actions -->
-    <menuitem name="List" id="Platos" parent="Carta"
+    <menuitem name="Platos" id="Nombre" parent="Carta"
               action="dish_action"/>
   </data>
 </odoo>
