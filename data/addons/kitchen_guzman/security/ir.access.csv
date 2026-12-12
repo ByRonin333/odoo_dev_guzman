@@ -1,3 +1,5 @@
 id,name,model_id,group_id/id,operation,domain
 access_dish_user,kitchen_guzman.dish user,kitchen_guzman.dish,base.group_user,crud,
 access_category_user,kitchen_guzman.category user,kitchen_guzman.category,base.group_user,crud,
+access_menu_user,kitchen_guzman.menu user,kitchen_guzman.menu,base.group_user,crud,
+access_ingredient_user,kitchen_guzman.ingredient user,kitchen_guzman.ingredient,base.group_user,crud,
