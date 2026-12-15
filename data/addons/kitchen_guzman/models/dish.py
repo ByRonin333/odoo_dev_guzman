@@ -25,7 +25,8 @@ class Dish(models.Model):
     )
 
     discount = fields.Float(
-        string="Descuento (%)"
+        string="Descuento (%)",
+        help="Plato con oferta"
     )
 
     price_with_vat = fields.Float(
@@ -36,7 +37,7 @@ class Dish(models.Model):
 
     final_price = fields.Float(
         string="Precio Total",
-        compute="",
+        compute="_compute_final_price",
         store=True,
         help="Precio completo del Plato"
     )
@@ -81,6 +82,7 @@ class Dish(models.Model):
             else:
                 dish.code = dish.category_id.name[:3].upper() + "_" + str(dish._origin.id)
 
+    # ***** Campos Computados *****
     @api.depends('price')
     def _compute_price_with_vat(self):
         for dish in self:
@@ -89,6 +91,14 @@ class Dish(models.Model):
             else:
                 dish.price_with_vat = dish.price * 1.10
     
+    @api.depends('price', 'discount')
+    def _compute_final_price(self):
+        for dish in self:
+            if dish.discount <= 0:
+                dish.final_price = dish.price
+            else:
+                dish.final_price = dish.price * (1 - dish.discount / 100.0)
+
 #     @api.depends('value')
 #     def _value_pc(self):
 #         for record in self:

@@ -28,6 +28,8 @@
             <group>
               <field name="price"/>
               <field name="price_with_vat"/>
+              <field name="discount"/>
+              <field name="final_price"/>
               <field name="preparation_time"/>
               <field name="available"/>
             </group>

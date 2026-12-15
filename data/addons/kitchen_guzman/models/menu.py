@@ -33,6 +33,13 @@ class menu(models.Model):
         help="Fecha y hora de finalización del Menú"
     )
 
+    total_price = fields.Float(
+        string="Precio Total",
+        compute="_compute_total_price",
+        store=True,
+        help="Importe completo del menú"
+    )
+
     is_active = fields.Boolean(
         string="Activo",
         help="Indica si el Menú aún esta disponible"
@@ -43,3 +50,12 @@ class menu(models.Model):
         string="Platos",
         help="Platos que pertenecen a los Menús"
     )
+
+    # ***** Campos Computados *****
+    @api.depends('dish_ids.final_price')
+    def _compute_total_price(self):
+        total = 0.0
+        for menu in self:
+            for dish in menu.dish_ids:
+                total += dish.final_price
+        menu.total_price = total
