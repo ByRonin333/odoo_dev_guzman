@@ -1,0 +1,17 @@
+<odoo>
+  <data>
+    <!-- Top menu item -->
+    <menuitem name="Tareas Guzman" id="task_guzman.menu_root" sequence="-1"/>
+
+    <!-- menu categories -->
+    <menuitem name="Gestión" id="task_guzman.menu_1" parent="task_guzman.menu_root"/>
+
+    <!-- actions -->
+    <menuitem name="Tareas" id="task_guzman.menu_1_list" parent="task_guzman.menu_1"
+              action="task_guzman.action_window"/>
+    <menuitem name="Sprints" id="task_guzman.menu_2_list" parent="task_guzman.menu_1"
+              action="task_guzman.action_sprint"/>
+    <menuitem name="Technology" id="task_guzman.menu_3_list" parent="task_guzman.menu_1"
+              action="task_guzman.action_technology"/>
+  </data>
+</odoo>

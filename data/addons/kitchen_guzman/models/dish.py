@@ -1,0 +1,95 @@
+from odoo import models, fields, api
+
+class Dish(models.Model):
+    _name = 'kitchen_guzman.dish'
+    _description = 'Plato de la carta'
+
+    code = fields.Char(
+        string="Código",
+        compute="_compute_code",
+        help="Es el Identificador del Plato"
+    )
+    
+    name = fields.Char(
+        string="Nombre"
+    )
+
+    description = fields.Text(
+        string="Descripción"
+    )
+
+    price = fields.Float(
+        string="Precio",
+        required=True,
+        help="Precio del plato"
+    )
+
+    discount = fields.Float(
+        string="Descuento (%)"
+    )
+
+    price_with_vat = fields.Float(
+        string="Precio con IVA",
+        compute="_compute_price_with_vat",
+        help="Precio del plato más el IVA"
+    )
+
+    final_price = fields.Float(
+        string="Precio Total",
+        compute="",
+        store=True,
+        help="Precio completo del Plato"
+    )
+
+    preparation_time = fields.Integer(
+        string="Tiempo de Preparación",
+        help="Tiempo de Preparación en Minutos"
+    )
+
+    available = fields.Boolean(
+        string="Disponible",
+        default=True,
+        help="Plato Disponible"
+    )
+
+    category_id = fields.Many2one(
+        'kitchen_guzman.category',
+        string="Categorías",
+        ondelete='set null',
+        help="Categorías a las cuales pertenece varios platos"
+    )
+
+    menu_ids = fields.Many2many(
+        'kitchen_guzman.menu',
+        string="Menús",
+        help="Menús los cuales tienen estos Platos"
+    )
+
+    ingredient_ids = fields.Many2many(
+        'kitchen_guzman.ingredient',
+        string="Ingredientes",
+        help="Ingredientes que compone a estos Platos"
+    )
+
+    @api.depends('category_id.name')
+    def _compute_code(self):
+        for dish in self:
+            if not dish._origin.id:
+                dish.code = False
+            elif not dish.category_id:
+                dish.code = "PLT_" + str(dish._origin.id)
+            else:
+                dish.code = dish.category_id.name[:3].upper() + "_" + str(dish._origin.id)
+
+    @api.depends('price')
+    def _compute_price_with_vat(self):
+        for dish in self:
+            if dish.price <= 0:
+                dish.price_with_vat = 0.00
+            else:
+                dish.price_with_vat = dish.price * 1.10
+    
+#     @api.depends('value')
+#     def _value_pc(self):
+#         for record in self:
+#             record.value2 = float(record.value) / 100

@@ -23,7 +23,11 @@ Esta es un modelo para gestionar una lista de cocina
     # always loaded
     'data': [
         'security/ir.access.csv',
-        'views/views.xml',
+        'views/dish_view.xml',
+        'views/category_view.xml',
+        'views/menu_view.xml',
+        'views/ingredient_view.xml',
+        'views/menus.xml',
     ],
 
     'application': True,

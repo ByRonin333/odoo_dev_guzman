@@ -1,0 +1,41 @@
+<odoo>
+  <data>
+    <!-- explicit list view definition -->
+    <!-- Vista de lista y formulario de technology -->
+    <record model="ir.ui.view" id="technology_view_list">
+      <field name="name">task_guzman.technology.list</field>
+      <field name="model">task_guzman.technology</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="name" />
+          <field name="description" />
+          <field name="image" />
+        </list>
+      </field>
+    </record>
+
+    <record model="ir.ui.view" id="technology_view_form">
+      <field name="name">task_guzman.technology.form</field>
+      <field name="model">task_guzman.technology</field>
+      <field name="arch" type="xml">
+        <form>
+          <sheet>
+            <field name="image" widget="image" class="oe_avatar"/>
+            <group>
+              <field name="name" />
+              <field name="description" />
+              <field name="task_ids" widget="many2many_tags"/>
+            </group>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <!-- actions opening views on models -->
+    <record model="ir.actions.act_window" id="task_guzman.action_technology">
+      <field name="name">Technology</field>
+      <field name="res_model">task_guzman.technology</field>
+      <field name="view_mode">list,form</field>
+    </record>
+  </data>
+</odoo>
