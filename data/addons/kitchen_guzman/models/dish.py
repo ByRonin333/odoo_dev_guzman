@@ -1,8 +1,18 @@
+import logging
+
 from odoo import models, fields, api
+from odoo.exceptions import ValidationError
+
+_logger = logging.getLogger(__name__)
 
 class Dish(models.Model):
     _name = 'kitchen_guzman.dish'
     _description = 'Plato de la carta'
+
+    _name_unique = models.Constraint(
+        'UNIQUE(name)',
+        "Ya existe un plato con ese nombre."
+    )
 
     code = fields.Char(
         string="Código",
@@ -53,9 +63,19 @@ class Dish(models.Model):
         help="Plato Disponible"
     )
 
+    def _default_category(self):
+        category = self.env['kitchen_guzman.category'].search(
+            [('name', '=', 'Sin clasificar')],
+            limit=1
+        )
+        if not category:
+             _logger.warning("No existe la categoria con nombre: Sin clasificar")
+        return category
+
     category_id = fields.Many2one(
         'kitchen_guzman.category',
         string="Categorías",
+        default=_default_category,
         ondelete='set null',
         help="Categorías a las cuales pertenece varios platos"
     )
@@ -99,7 +119,27 @@ class Dish(models.Model):
             else:
                 dish.final_price = dish.price * (1 - dish.discount / 100.0)
 
-#     @api.depends('value')
-#     def _value_pc(self):
-#         for record in self:
-#             record.value2 = float(record.value) / 100
+    # ***** VALIDACIONES *****
+    @api.constrains('price')
+    def _check_price(self):
+        for dish in self:
+            if dish.price and dish.price < 0:
+                raise ValidationError(
+                    "El precio del plato debe ser mayor de 0."
+                )
+    
+    @api.constrains('preparation_time')
+    def _check_preparation_time(self):
+        for dish in self:
+            if dish.preparation_time and not 1 <= dish.preparation_time <= 240:
+                raise ValidationError(
+                    "El tiempo de preparación debe ser mayor a 1 y menor de 240 minutos."
+                )
+
+    @api.constrains('discount')
+    def _check_discount(self):
+        for dish in self:
+            if dish.discount and not 0 <= dish.discount <= 100:
+                raise ValidationError(
+                    "El descuento debe ser de un valor de al menos del 0 porciento o menor e igual a 100 porciento."
+                )

@@ -31,6 +31,7 @@
               <field name="end_date"/>
               <field name="is_done"/>
               <field name="sprint_id"/>
+              <field name="user_id"/>
             </group>
           </sheet>
         </form>
